@@ -6,10 +6,7 @@ import { FREQ_SYSTEM_DEPENDENCIES } from './parsers/dotnet-core-parser';
 
 const debug = debugModule('snyk');
 
-// Component-metadata labels use the shape sbom-export consumes: `hash:<alg>` keys
-// with a lowercase-hex digest, and a `distribution:url` with credentials, query
-// and fragment stripped. They are only added when the CLI passes
-// includeComponentMetadata (`--include-component-metadata`).
+// Labels in the shape sbom-export reads, added only for --include-component-metadata.
 export const HASH_SHA512_LABEL = 'hash:sha-512';
 export const DISTRIBUTION_URL_LABEL = 'distribution:url';
 
@@ -26,9 +23,7 @@ const MAX_METADATA_FILE_BYTES = 1024 * 1024;
 const HASH_CHUNK_BYTES = 64 * 1024;
 
 // MyGet's pre-authenticated feeds carry the API key in the path:
-// /F/<feed>/auth/<key>/api/v3/index.json. Only that shape matches: a package or
-// feed can itself be called auth, and its URL must keep working. Matches the Go
-// producer's hasAuthSegment (cli-extension-dep-graph pkg/ecosystems/componentmetadata).
+// /F/<feed>/auth/<key>/api/v3/index.json. Only that shape matches.
 function hasAuthSegment(pathname: string): boolean {
   const segments = pathname.split('/').map((segment) => {
     try {
@@ -49,11 +44,8 @@ function hasAuthSegment(pathname: string): boolean {
   return false;
 }
 
-// Reduce a URL to its identity: drop credentials, query and fragment, any of
-// which can carry authentication material. Only absolute http(s) URLs qualify,
-// which rules out local folder and UNC feeds. A MyGet pre-authenticated feed URL
-// is rejected outright, since a missing URL costs far less than a leaked key.
-// Other tokens embedded in a path cannot be recognised and are kept.
+// Reduce an absolute http(s) URL to its identity: drop credentials, query and
+// fragment. A MyGet pre-authenticated feed URL is rejected outright.
 export function sanitizeUrl(rawUrl: string): string | undefined {
   let url: URL;
   try {
@@ -86,9 +78,7 @@ export function base64Sha512ToHex(b64: string): string | undefined {
   return raw.toString('hex');
 }
 
-// Reads a regular file, or returns undefined. stat follows symlinks, so a link
-// to a device or FIFO is rejected before it is opened, rather than read until
-// memory runs out or blocking forever.
+// Reads a regular file, or returns undefined, so a device or FIFO is never opened.
 function readRegularFile(
   filePath: string,
   maxBytes?: number,
@@ -214,8 +204,7 @@ function buildLabels(
 // PackageReference: packages live at <folder>/<id>/<version>/ (both lowercase)
 // in one of the assets file's packageFolders. The first folder with a valid
 // .nupkg.sha512 wins; failing that, the first folder with the .nupkg is hashed.
-// libraries[*].sha512 in project.assets.json is NuGet's content hash, not the
-// file's hash, so it is never used.
+// libraries[*].sha512 is NuGet's content hash, not the file's, so it is not used.
 export function packageReferenceLabels(
   id: string,
   version: string,
@@ -265,10 +254,7 @@ export function packageReferenceLabels(
 }
 
 // packages.config: packages live at <packagesFolder>/<id>.<version>/, and the
-// .nupkg there is the file nuspec-parser already opens. NuGet writes neither a
-// .nupkg.sha512 nor a .nupkg.metadata there (only the v3 global packages folder
-// gets them), so the .nupkg is hashed and there is no source for a URL.
-// Falling back to the nuget.config sources is a follow-up.
+// .nupkg is hashed. NuGet writes no .nupkg.metadata there, so there is no URL.
 export function packagesConfigLabels(
   id: string,
   version: string,
@@ -299,9 +285,8 @@ export function packageFoldersFromAssets(manifest: any): string[] {
   });
 }
 
-// The lowercase `id/version` keys of the assets file's libraries that are
-// packages. Project references can share a published package's id and
-// version, and must not get its hash.
+// The lowercase `id/version` keys of the assets file's package libraries, so a
+// project reference sharing a package's id and version doesn't get its hash.
 export function packageLibrariesFromAssets(manifest: any): Set<string> {
   const keys = new Set<string>();
   for (const [key, library] of Object.entries<any>(manifest?.libraries || {})) {
@@ -320,9 +305,7 @@ export function labelDepTree(
   labelsFor: (id: string, version: string) => ComponentMetadataLabels,
 ): void {
   const cache = new Map<string, ComponentMetadataLabels>();
-  // The parsers share a package's node across every edge that reaches it, and
-  // a dependency cycle reaches it again from below, so each node object is
-  // walked once.
+  // Nodes are shared across edges and cycles, so each is walked once.
   const visited = new Set<object>();
   const visit = (node: any) => {
     for (const child of Object.values<any>(node?.dependencies || {})) {
