@@ -86,4 +86,26 @@ describe('v3 dep graph debug logging', () => {
     // Direct dependencies line, "Trying to parse" line, and the summary.
     expect(lines.length).toBeLessThanOrEqual(4);
   });
+
+  it('keeps packages whose name starts with runtime but is not a runtime.* package', () => {
+    const data = assets();
+    data.projectFileDependencyGroups['net8.0'] = [
+      'runtimecontracts >= 0.5.0',
+    ];
+    data.targets['net8.0'] = {
+      'RuntimeContracts/0.5.0': { type: 'package', dependencies: {} },
+    };
+
+    const graph = v3Parser.parse('app', 'net8.0', data, {
+      overridesAssemblies: {},
+      overrideVersion: undefined,
+    });
+
+    expect(
+      graph
+        .getPkgs()
+        .map((p) => `${p.name}@${p.version}`)
+        .sort(),
+    ).toEqual(['RuntimeContracts@0.5.0', 'app@1.0.0']);
+  });
 });
