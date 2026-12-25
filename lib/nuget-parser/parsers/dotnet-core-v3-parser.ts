@@ -13,7 +13,7 @@ export const FILTERED_DEPENDENCY_PREFIX = [
   // of our runtime resolution logic. So a dependency will already be `System.Net.Http@8.0.0` if running on .NET 8, thus
   // removing the need for a `runtime.native.System.Net.Http@8.0.0` as well. From our investigation these runtime native
   // dependencies are causing noise for the customers and are not of interested.
-  'runtime',
+  'runtime.',
 ];
 
 // Tallied while a graph is built and logged once per graph. Logging every edge as it was
@@ -61,7 +61,9 @@ function recursivelyPopulateNodes(
     // Ignore packages with specific prefixes, which for one reason or the other are no interesting and pollutes the
     // graph. Refer to comments on the individual elements in the ignore list for more information.
     if (
-      FILTERED_DEPENDENCY_PREFIX.some((prefix) => childName.startsWith(prefix))
+      FILTERED_DEPENDENCY_PREFIX.some((prefix) =>
+        childName.toLowerCase().startsWith(prefix),
+      )
     ) {
       stats.ignored.add(childName);
       continue;
