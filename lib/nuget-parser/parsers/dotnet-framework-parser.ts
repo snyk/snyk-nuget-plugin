@@ -18,7 +18,7 @@ export function cloneShallow(dep: Dependency): Dependency {
 
 function extractFromDotVersionNotation(expression) {
   const regexParseResult =
-    /(?=\S+)(?=\.{1})((\.\d+)+((-?\w+\.?\d*)|(\+?[0-9a-f]{5,40}))?)/.exec(
+    /(\.\d+)+(-?[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$/.exec(
       expression,
     );
 
