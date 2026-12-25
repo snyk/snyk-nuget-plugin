@@ -201,6 +201,9 @@ describe('fromFolderName() method', () => {
     ['RestSharp.105.2.3', '105.2.3'],
     ['FooBar.1.2', '1.2'],
     ['FooBar1.2', '2'],
+    ['System.Text.Json.9.0.0-preview.1.24080.9', '9.0.0-preview.1.24080.9'],
+    ['Serilog.Sinks.Console.6.0.0-dev-00946', '6.0.0-dev-00946'],
+    ['Package.1.2.3+build.5', '1.2.3+build.5'],
   ])("should correctly parse '%s'", (folder, expectedVersion) => {
     const result = dotNetFrameworkParser.fromFolderName(folder);
     expect(result).toBeTruthy();
