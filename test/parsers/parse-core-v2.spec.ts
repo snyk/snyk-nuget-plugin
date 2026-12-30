@@ -383,14 +383,22 @@ describe('when generating depGraphs with runtime resolution', () => {
     {
       description: 'parse dotnet 6.0 and 7.0',
       projectPath: './test/fixtures/dotnetcore/dotnet_6_and_7',
+      projectFile: 'dotnet_6_and_7.csproj',
       expectedDepGraphs: 2,
+    },
+    {
+      description:
+        'parse dotnet 11.0 with .NET Framework, .NET Standard and windows targets',
+      projectPath: './test/fixtures/dotnetcore/dotnet_11_multi_target',
+      projectFile: 'dotnet_11_multi_target.csproj',
+      expectedDepGraphs: 4,
     },
   ])(
     'succeeds given a project file and returns multiple dependency graphs for multi-targetFramework projects: $description',
-    async ({ projectPath, expectedDepGraphs }) => {
+    async ({ projectPath, projectFile, expectedDepGraphs }) => {
       await runInProjectDir(projectPath, async (absoluteProjectPath) => {
         // Run a dotnet restore beforehand, in order to be able to supply a project.assets.json file
-        await dotnet.restore('dotnet_6_and_7.csproj');
+        await dotnet.restore(path.resolve(projectFile));
 
         const manifestFile = 'obj/project.assets.json';
 

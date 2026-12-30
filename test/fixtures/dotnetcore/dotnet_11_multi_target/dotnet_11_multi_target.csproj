@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks
+      >net472;netstandard2.0;net11.0;net11.0-windows</TargetFrameworks
+    >
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- Off, because Windows machines can have these assemblies installed and skip the package. -->
+    <AutomaticallyUseReferenceAssemblyPackages
+      >false</AutomaticallyUseReferenceAssemblyPackages
+    >
+  </PropertyGroup>
+
+  <!-- A different package or version per framework, so that a mix-up between them shows. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
+    <PackageReference Include="jQuery" Version="3.7.1" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="Newtonsoft.Json" Version="12.0.1" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-windows'">
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+  </ItemGroup>
+</Project>

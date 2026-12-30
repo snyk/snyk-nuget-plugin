@@ -1,0 +1,197 @@
+[
+  {
+    "schemaVersion": "1.3.0",
+    "pkgManager": {
+      "name": "nuget"
+    },
+    "pkgs": [
+      {
+        "id": "dotnet_11_multi_target@1.0.0",
+        "info": {
+          "name": "dotnet_11_multi_target",
+          "version": "1.0.0"
+        }
+      },
+      {
+        "id": "Newtonsoft.Json@13.0.3",
+        "info": {
+          "name": "Newtonsoft.Json",
+          "version": "13.0.3"
+        }
+      }
+    ],
+    "graph": {
+      "rootNodeId": "root-node",
+      "nodes": [
+        {
+          "nodeId": "root-node",
+          "pkgId": "dotnet_11_multi_target@1.0.0",
+          "deps": [
+            {
+              "nodeId": "Newtonsoft.Json@13.0.3"
+            }
+          ]
+        },
+        {
+          "nodeId": "Newtonsoft.Json@13.0.3",
+          "pkgId": "Newtonsoft.Json@13.0.3",
+          "deps": []
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.3.0",
+    "pkgManager": {
+      "name": "nuget"
+    },
+    "pkgs": [
+      {
+        "id": "dotnet_11_multi_target@1.0.0",
+        "info": {
+          "name": "dotnet_11_multi_target",
+          "version": "1.0.0"
+        }
+      },
+      {
+        "id": "Newtonsoft.Json@13.0.1",
+        "info": {
+          "name": "Newtonsoft.Json",
+          "version": "13.0.1"
+        }
+      }
+    ],
+    "graph": {
+      "rootNodeId": "root-node",
+      "nodes": [
+        {
+          "nodeId": "root-node",
+          "pkgId": "dotnet_11_multi_target@1.0.0",
+          "deps": [
+            {
+              "nodeId": "Newtonsoft.Json@13.0.1"
+            }
+          ]
+        },
+        {
+          "nodeId": "Newtonsoft.Json@13.0.1",
+          "pkgId": "Newtonsoft.Json@13.0.1",
+          "deps": []
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.3.0",
+    "pkgManager": {
+      "name": "nuget"
+    },
+    "pkgs": [
+      {
+        "id": "dotnet_11_multi_target@1.0.0",
+        "info": {
+          "name": "dotnet_11_multi_target",
+          "version": "1.0.0"
+        }
+      },
+      {
+        "id": "jQuery@3.7.1",
+        "info": {
+          "name": "jQuery",
+          "version": "3.7.1"
+        }
+      }
+    ],
+    "graph": {
+      "rootNodeId": "root-node",
+      "nodes": [
+        {
+          "nodeId": "root-node",
+          "pkgId": "dotnet_11_multi_target@1.0.0",
+          "deps": [
+            {
+              "nodeId": "jQuery@3.7.1"
+            }
+          ]
+        },
+        {
+          "nodeId": "jQuery@3.7.1",
+          "pkgId": "jQuery@3.7.1",
+          "deps": []
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.3.0",
+    "pkgManager": {
+      "name": "nuget"
+    },
+    "pkgs": [
+      {
+        "id": "dotnet_11_multi_target@1.0.0",
+        "info": {
+          "name": "dotnet_11_multi_target",
+          "version": "1.0.0"
+        }
+      },
+      {
+        "id": "NETStandard.Library@2.0.3",
+        "info": {
+          "name": "NETStandard.Library",
+          "version": "2.0.3"
+        }
+      },
+      {
+        "id": "Microsoft.NETCore.Platforms@1.1.0",
+        "info": {
+          "name": "Microsoft.NETCore.Platforms",
+          "version": "1.1.0"
+        }
+      },
+      {
+        "id": "Newtonsoft.Json@12.0.1",
+        "info": {
+          "name": "Newtonsoft.Json",
+          "version": "12.0.1"
+        }
+      }
+    ],
+    "graph": {
+      "rootNodeId": "root-node",
+      "nodes": [
+        {
+          "nodeId": "root-node",
+          "pkgId": "dotnet_11_multi_target@1.0.0",
+          "deps": [
+            {
+              "nodeId": "NETStandard.Library@2.0.3"
+            },
+            {
+              "nodeId": "Newtonsoft.Json@12.0.1"
+            }
+          ]
+        },
+        {
+          "nodeId": "NETStandard.Library@2.0.3",
+          "pkgId": "NETStandard.Library@2.0.3",
+          "deps": [
+            {
+              "nodeId": "Microsoft.NETCore.Platforms@1.1.0"
+            }
+          ]
+        },
+        {
+          "nodeId": "Microsoft.NETCore.Platforms@1.1.0",
+          "pkgId": "Microsoft.NETCore.Platforms@1.1.0",
+          "deps": []
+        },
+        {
+          "nodeId": "Newtonsoft.Json@12.0.1",
+          "pkgId": "Newtonsoft.Json@12.0.1",
+          "deps": []
+        }
+      ]
+    }
+  }
+]
