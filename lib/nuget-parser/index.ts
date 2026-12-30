@@ -250,8 +250,13 @@ async function getResultsWithoutPublish(
           : targetFrameworkInfo.Version.split('.').slice(0, -1).join('.'),
     };
 
+    // Up to version 3 of project.assets.json, `targets` names .NET Standard by its long moniker
+    // (.NETStandard,Version=v2.0). Version 4, written by newer SDKs, uses the project's own alias.
     let targetFramework = decidedTargetFramework;
-    if (targetFrameworkInfo.Framework === '.NETStandard') {
+    if (
+      targetFrameworkInfo.Framework === '.NETStandard' &&
+      !projectAssets.targets?.[decidedTargetFramework]
+    ) {
       targetFramework = targetFrameworkInfo.DotNetFrameworkName;
     }
 

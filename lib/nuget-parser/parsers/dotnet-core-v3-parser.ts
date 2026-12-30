@@ -161,7 +161,8 @@ function buildDepGraph(
 
   const assetsTargetFrameworks = Object.keys(projectAssets.targets);
 
-  // Match the targetFramework as a prefix or a superstring of the entries in project.assets.json to handle this:
+  // An exact match wins: net11.0-windows also starts with net11.0, which can come first.
+  // Otherwise match the targetFramework as a prefix or a superstring of the entries in project.assets.json to handle this:
   //  [superstring] net6.0-windows10.0.19041.0 => net6.0-windows10.0.19041
   //  [prefix] net8.0-windows => net8.0-windows7.0
   const partialMatches = assetsTargetFrameworks.filter(
@@ -170,8 +171,9 @@ function buildDepGraph(
   );
 
   // If no partial match could be found, use the first entry in project.assets.json as a last resort to avoid failing.
-  const assetsTargetFramework =
-    partialMatches.length > 0 ? partialMatches[0] : assetsTargetFrameworks[0];
+  const assetsTargetFramework = assetsTargetFrameworks.includes(targetFramework)
+    ? targetFramework
+    : (partialMatches[0] ?? assetsTargetFrameworks[0]);
 
   if (!assetsTargetFramework) {
     // This should ideally not happen if validateManifest and parse are called first
